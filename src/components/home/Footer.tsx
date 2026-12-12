@@ -1,7 +1,5 @@
 import type { ReactNode } from "react"
-import { BsDiscord } from "react-icons/bs"
-import { FaGithub } from "react-icons/fa"
-import { FaXTwitter } from "react-icons/fa6"
+import { BsDiscord, FaGithub, FaXTwitter } from "~/components/icons"
 import { footerLinks } from "~/lib/data"
 
 export type FooterLinkSection = {

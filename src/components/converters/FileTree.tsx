@@ -1,7 +1,7 @@
 "use client"
 
-import { File as FileIcon, Folder, FolderOpen } from "lucide-react"
 import { useCallback, useState } from "react"
+import { File as FileIcon, Folder, FolderOpen } from "~/components/icons"
 import { cn } from "~/lib/utils"
 import { ScrollArea } from "../ui/scroll-area"
 

@@ -1,6 +1,6 @@
 import type { ClassValue } from "clsx"
-import { ArrowRight } from "lucide-react"
 import type { ReactNode } from "react"
+import { ArrowRight } from "~/components/icons"
 import { Button } from "~/components/ui/button"
 import Marquee from "~/components/ui/marquee"
 import { cn, formatPublishedDate } from "~/lib/utils"

@@ -1,6 +1,6 @@
-import { Dot } from "lucide-react"
 import { type LoaderFunctionArgs, useLoaderData } from "react-router"
 import { DocketContent } from "~/components/DocketContent"
+import { Dot } from "~/components/icons"
 import GridPattern from "~/components/ui/grid-pattern"
 import { docket } from "~/lib/docket"
 import { cn, formatPublishedDate } from "~/lib/utils"

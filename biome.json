@@ -6,13 +6,16 @@
 		"defaultBranch": "main",
 		"useIgnoreFile": true
 	},
+	"files": {
+		"includes": ["**", "!**/cloudflare-env.d.ts"]
+	},
 	"formatter": {
 		"formatWithErrors": true
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
 			"correctness": {
 				"noUnusedVariables": "error",
 				"noConstAssign": "error",
@@ -24,11 +27,17 @@
 				"noNonNullAssertion": "off"
 			},
 			"a11y": {
-				"useKeyWithClickEvents": "off"
+				"useKeyWithClickEvents": "off",
+				"noSvgWithoutTitle": "off"
 			},
 			"complexity": {
 				"noForEach": "off"
 			}
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
 		}
 	},
 	"javascript": {

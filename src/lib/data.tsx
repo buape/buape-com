@@ -1,7 +1,5 @@
-import { BsDiscord } from "react-icons/bs"
-import { FaGithub } from "react-icons/fa"
-import { FaXTwitter } from "react-icons/fa6"
 import type { FooterLinkSection } from "~/components/home/Footer"
+import { BsDiscord, FaGithub, FaXTwitter } from "~/components/icons"
 
 export const projects = [
 	{

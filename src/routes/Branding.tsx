@@ -69,8 +69,8 @@ function LogoSection({
 			<h3>{title}</h3>
 			<div className="description">{description}</div>
 			<div className="mb-8 grid sm:grid-cols-2 gap-3 md:grid-cols-3">
-				{logos.map((logo, i) => {
-					return <LogoCard key={`${logo.title}-${i}`} {...logo} />
+				{logos.map((logo) => {
+					return <LogoCard key={logo.title} {...logo} />
 				})}
 			</div>
 		</>
