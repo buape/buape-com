@@ -29,7 +29,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
-		"@cloudflare/vite-plugin": "1.72.2",
+		"@cloudflare/vite-plugin": "2.0.3",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
