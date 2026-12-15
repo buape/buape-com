@@ -4,7 +4,175 @@ type Env = {
 	ASSETS: {
 		fetch(request: Request): Promise<Response>
 	}
+	AUTHENTIK_API_TOKEN: string | undefined
 }
+
+const AUTHENTIK_USERS_URL = "https://auth.buape.com/api/v3/core/users/"
+const AUTHENTIK_PAGE_SIZE = 100
+const AUTHENTIK_STAFF_GROUP_NAME = "everyone@"
+const AUTHENTIK_GUEST_GROUP_NAME = "Guest"
+const STAFF_CACHE_TTL_MS = 5 * 60 * 1000
+
+type AuthentikUser = {
+	username?: string
+	name?: string
+	type?: string
+	attributes?: {
+		hidden?: boolean | string
+		display_name?: string
+		avatar?: string
+		discord_id?: string
+		github_username?: string
+		website?: string
+		bio?: string
+		discord?: {
+			id?: string
+			username?: string
+			display_name?: string
+			global_name?: string
+			avatar_url?: string
+		}
+	}
+	groups_obj?: {
+		name?: string
+		attributes?: { public?: boolean | string }
+	}[]
+}
+
+type StaffMember = {
+	id: string
+	positions: string[]
+	username: string
+	hierarchyPosition: number
+	avatarUrl?: string
+	githubUrl?: string
+	websiteUrl?: string
+	bio?: string
+}
+
+let staffCache: { expiresAt: number; staff: StaffMember[] } | null = null
+
+const normalizePositionName = (value: string) => {
+	const name = value.trim()
+	if (!name) return ""
+	if (name === "Infrastructure Team") return "Infrastructure"
+	return name
+}
+
+const isStaffMember = (user: AuthentikUser) => {
+	const groupNames = (user.groups_obj ?? []).map((group) =>
+		normalizePositionName(group.name ?? "").toLowerCase()
+	)
+	const isInternal = !user.type || user.type === "internal"
+	return (
+		isInternal &&
+		groupNames.includes(AUTHENTIK_STAFF_GROUP_NAME.toLowerCase()) &&
+		!groupNames.includes(AUTHENTIK_GUEST_GROUP_NAME.toLowerCase())
+	)
+}
+
+const toStaffMember = (user: AuthentikUser): StaffMember | null => {
+	if (!isStaffMember(user)) return null
+	if (user.attributes?.hidden === true || user.attributes?.hidden === "true")
+		return null
+
+	const discord = user.attributes?.discord ?? {}
+	const discordId = discord.id ?? user.attributes?.discord_id
+	if (!discordId) return null
+
+	const excluded = new Set([
+		AUTHENTIK_STAFF_GROUP_NAME.toLowerCase(),
+		AUTHENTIK_GUEST_GROUP_NAME.toLowerCase()
+	])
+	const positions = [
+		...new Set(
+			(user.groups_obj ?? []).flatMap((group) => {
+				const name = normalizePositionName(group.name ?? "")
+				if (!name || excluded.has(name.toLowerCase())) return []
+				const isPublic =
+					group.attributes?.public === true ||
+					group.attributes?.public === "true"
+				return isPublic ? [name] : []
+			})
+		)
+	]
+	if (positions.length === 0) return null
+
+	const username =
+		discord.display_name ||
+		discord.global_name ||
+		user.attributes?.display_name ||
+		user.name ||
+		discord.username ||
+		user.username ||
+		"Unknown User"
+
+	return {
+		id: discordId,
+		positions,
+		username: username || "",
+		hierarchyPosition: positions.some((name) => name === "Core Team")
+			? -1
+			: 9999,
+		avatarUrl: discord.avatar_url ?? user.attributes?.avatar,
+		githubUrl:
+			user.attributes?.github_username &&
+			/^[A-Za-z\d](?:-?[A-Za-z\d]){0,38}$/.test(
+				user.attributes?.github_username
+			)
+				? `https://github.com/${user.attributes?.github_username}`
+				: undefined,
+		websiteUrl: user.attributes?.website?.startsWith("http")
+			? user.attributes.website
+			: undefined,
+		bio: user.attributes?.bio?.trim() || undefined
+	}
+}
+
+const fetchStaffPage = (
+	token: string,
+	users: AuthentikUser[] = [],
+	page = 1
+): Promise<StaffMember[] | null> =>
+	fetch(
+		`${AUTHENTIK_USERS_URL}?page=${page}&page_size=${AUTHENTIK_PAGE_SIZE}`,
+		{
+			headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+			signal: AbortSignal.timeout(10_000)
+		}
+	)
+		.then(async (res) => {
+			if (!res.ok) return null
+			const parsed = (await res.json()) as {
+				results?: AuthentikUser[]
+				pagination?: { next?: number | string | null }
+			}
+			const allUsers = users.concat(parsed.results ?? [])
+			const next = parsed.pagination?.next
+			const nextPage =
+				typeof next === "string"
+					? Number(next)
+					: typeof next === "number"
+						? next
+						: undefined
+			const hasMore =
+				typeof nextPage === "number" &&
+				Number.isFinite(nextPage) &&
+				nextPage > page &&
+				(parsed.results ?? []).length >= AUTHENTIK_PAGE_SIZE
+			return hasMore ? fetchStaffPage(token, allUsers, nextPage) : allUsers
+		})
+		.then((allUsers) =>
+			allUsers
+				? allUsers
+						.flatMap((user) => {
+							const member = toStaffMember(user)
+							return member ? [member] : []
+						})
+						.sort((a, b) => a.hierarchyPosition - b.hierarchyPosition)
+				: null
+		)
+		.catch(() => null)
 
 const json = (data: unknown, init?: ResponseInit) =>
 	new Response(JSON.stringify(data), {
@@ -121,10 +289,21 @@ async function withMetadata(request: Request, env: Env) {
 	)
 }
 
-async function getStaff() {
-	const res = await fetch("https://internal.buape.com/staff")
-	if (!res.ok) return json({ error: "Staff data not found" }, { status: 404 })
-	return json(await res.json())
+async function getStaff(env: Env) {
+	const token = env.AUTHENTIK_API_TOKEN?.trim()
+	if (!token) return json({ error: "Staff data not found" }, { status: 404 })
+
+	if (staffCache && Date.now() < staffCache.expiresAt) {
+		return json({ data: { staff: staffCache.staff } })
+	}
+
+	const staff = await fetchStaffPage(token)
+	if (!staff || staff.length === 0) {
+		return json({ error: "Staff data not found" }, { status: 404 })
+	}
+
+	staffCache = { expiresAt: Date.now() + STAFF_CACHE_TTL_MS, staff }
+	return json({ data: { staff } })
 }
 
 export default {
@@ -137,7 +316,7 @@ export default {
 			if (url.pathname === "/privacy-policy") {
 				return Response.redirect(`${url.origin}/terms#5-privacy-policy`)
 			}
-			if (url.pathname === "/api/staff") return getStaff()
+			if (url.pathname === "/api/staff") return getStaff(env)
 			if (url.pathname === "/api" || url.pathname.startsWith("/api/"))
 				return json({ error: "Not found" }, { status: 404 })
 			if (/^\/old-(?:blog|pages)(?:\/|$)/.test(url.pathname))

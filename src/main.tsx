@@ -6,6 +6,7 @@ import BrandingPage from "~/routes/Branding"
 import DocketPage, { docketLoader } from "~/routes/DocketPage"
 import Home, { homeLoader } from "~/routes/Home"
 import NotFound from "~/routes/NotFound"
+import Team, { teamLoader } from "~/routes/Team"
 import "~/styles/globals.css"
 
 function Root() {
@@ -26,6 +27,7 @@ const router = createBrowserRouter([
 		),
 		children: [
 			{ path: "/", element: <Home />, loader: homeLoader },
+			{ path: "/team", element: <Team />, loader: teamLoader },
 			{ path: "/branding", element: <BrandingPage /> },
 			{ path: "/blog", loader: () => redirect("/#blog") },
 			{

@@ -6,6 +6,9 @@ export type StaffResponse = {
 			username?: string
 			avatarUrl?: string
 			hierarchyPosition: number
+			githubUrl?: string
+			websiteUrl?: string
+			bio?: string
 		}[]
 	}
 }
