@@ -6,12 +6,12 @@ import { getStaff } from "~/lib/api"
 import { cn } from "~/lib/utils"
 
 const teamGroups = [
-	{ id: "core", role: "Core Team" },
-	{ id: "kiai", role: "Kiai Developer" },
-	{ id: "messagekit", role: "Message Kit Developer" },
-	{ id: "orbit", role: "Orbit Team" },
-	{ id: "support", role: "Support Team" },
-	{ id: "moderation", role: "Moderators" }
+	{ id: "core", role: "Core Team", label: "Core Team" },
+	{ id: "kiai", role: "Kiai Developer", label: "Kiai" },
+	{ id: "messagekit", role: "Message Kit Developer", label: "Message Kit" },
+	{ id: "orbit", role: "Orbit Team", label: "Orbit" },
+	{ id: "support", role: "Support Team", label: "Support" },
+	{ id: "moderation", role: "Moderators", label: "Moderation" }
 ] as const
 
 type StaffMember = {
@@ -64,9 +64,9 @@ const organizeTeams = (staff: StaffMember[]): TeamGroup[] => {
 			]
 		})
 
-	return teamGroups.map(({ id, role }) => ({
+	return teamGroups.map(({ id, label }) => ({
 		id,
-		label: id === "core" ? "Core Team" : `${role.split(" ")[0]} Team`,
+		label,
 		members: members.filter((member) => member.groupId === id)
 	}))
 }
