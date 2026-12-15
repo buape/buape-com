@@ -21,6 +21,7 @@ type ContentCardData = {
 export type ContentSectionData = {
 	id: string
 	title: string
+	titleHref?: string
 	description: string
 	cards: ContentCardData[]
 	marquee?: boolean
@@ -35,7 +36,16 @@ export function ContentSection(data: ContentSectionData) {
 			className="w-screen bg-[#101013] border border-gray py-20 items-center"
 		>
 			<div className="max-w-full flex flex-col gap-4 text-center items-center justify-center px-24 lg:px-48">
-				<span className="text-3xl font-bold text-buape">{data.title}</span>
+				{data.titleHref ? (
+					<a
+						href={data.titleHref}
+						className="text-3xl font-bold text-buape hover:underline"
+					>
+						{data.title}
+					</a>
+				) : (
+					<span className="text-3xl font-bold text-buape">{data.title}</span>
+				)}
 				<div className="text-white text-lg font-normal whitespace-pre-wrap">
 					{data.description}
 				</div>

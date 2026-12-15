@@ -74,6 +74,7 @@ But don’t just take our word for it, hear from some of our users on what they 
 		sections.push({
 			id: "staff",
 			title: "The Team Behind the Screen",
+			titleHref: "/team",
 			description:
 				"With our team consisting of everything from engineers and marketing professionals to designers and community moderators - we work tirelessly behind the scenes to bring our products to life.",
 			cards: staffList.data.staff.map((staff) => ({
