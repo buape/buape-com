@@ -92,7 +92,7 @@ export default function BrandingPage() {
 						Last updated: October 17, 2025
 					</span>
 				</header>
-				<main className="w-screen bg-[#101013] py-20 flex flex-col gap-4 text-left px-24 lg:px-48 prose prose-lg max-w-none text-white mt-10">
+				<div className="w-screen bg-[#101013] py-20 flex flex-col gap-4 text-left px-24 lg:px-48 branding prose prose-lg max-w-none text-white mt-10">
 					<p>
 						This guide outlines the proper usage of Buape Studios logos and
 						branding materials. Please read carefully before using any of our
@@ -161,7 +161,7 @@ export default function BrandingPage() {
 								<strong>must</strong> link to our site at{" "}
 								<a
 									href="https://kiai.app"
-									className="text-blue-400 hover:text-blue-300"
+									className="text-blue-400 underline hover:text-blue-300"
 								>
 									kiai.app
 								</a>
@@ -234,7 +234,7 @@ export default function BrandingPage() {
 								Standard usage guidelines apply. Link to{" "}
 								<a
 									href="https://carbon.buape.com"
-									className="text-blue-400 hover:text-blue-300"
+									className="text-blue-400 underline hover:text-blue-300"
 								>
 									carbon.buape.com
 								</a>{" "}
@@ -287,7 +287,7 @@ export default function BrandingPage() {
 								logo, you <strong>must</strong> link to our site at{" "}
 								<a
 									href="https://jt-99.buape.com"
-									className="text-blue-400 hover:text-blue-300"
+									className="text-blue-400 underline hover:text-blue-300"
 								>
 									jt-99.buape.com
 								</a>
@@ -310,7 +310,7 @@ export default function BrandingPage() {
 								Standard usage guidelines apply. Link to{" "}
 								<a
 									href="https://messagekit.app"
-									className="text-blue-400 hover:text-blue-300"
+									className="text-blue-400 underline hover:text-blue-300"
 								>
 									messagekit.app
 								</a>{" "}
@@ -363,7 +363,7 @@ export default function BrandingPage() {
 						or by emailing us at{" "}
 						<a href="mailto:legal@buape.com">support@buape.com</a>.
 					</p>
-				</main>
+				</div>
 			</article>
 		</>
 	)

@@ -25,7 +25,9 @@ export function Hero({ showBlog }: { showBlog: boolean }) {
 					alt={"Buape Logo"}
 					className="m-8"
 				/>
-				<span className="text-4xl font-bold text-buape m-2">Buape Studios</span>
+				<span className="text-4xl font-bold text-buape-bright m-2">
+					Buape Studios
+				</span>
 				<div className="text-center text-white text-xl font-normal">
 					Welcome to Buape Studios, a development studio committed to{" "}
 					<span className="font-bold">producing quality applications</span>, as

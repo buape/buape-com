@@ -39,12 +39,14 @@ export function ContentSection(data: ContentSectionData) {
 				{data.titleHref ? (
 					<a
 						href={data.titleHref}
-						className="text-3xl font-bold text-buape hover:underline"
+						className="text-3xl font-bold text-buape-bright hover:underline"
 					>
 						{data.title}
 					</a>
 				) : (
-					<span className="text-3xl font-bold text-buape">{data.title}</span>
+					<span className="text-3xl font-bold text-buape-bright">
+						{data.title}
+					</span>
 				)}
 				<div className="text-white text-lg font-normal whitespace-pre-wrap">
 					{data.description}
@@ -88,7 +90,9 @@ export function JoinTheTeam() {
 			id="join-the-team"
 		>
 			<div className="max-w-full flex flex-col gap-4 text-center items-center justify-center">
-				<span className="text-3xl font-bold text-buape m-2">Join the Team</span>
+				<span className="text-3xl font-bold text-buape-bright m-2">
+					Join the Team
+				</span>
 				<div className="text-white text-lg font-normal">
 					We are always looking to expand our talented team and extensive
 					portfolio. Join the team today!

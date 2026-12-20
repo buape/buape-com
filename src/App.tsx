@@ -12,7 +12,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
 		<PostHogProvider>
 			<div className={cn("max-w-screen max-h-full bg-dark overflow-x-hidden")}>
 				<Navbar />
-				<div className="pt-3 max-w-screen min-w-screen w-dvh">{children}</div>
+				<main className="pt-3 max-w-screen min-w-screen w-dvh">{children}</main>
 				<Footer projects={projects} />
 				<BreakpointIndicator />
 				<Toaster />

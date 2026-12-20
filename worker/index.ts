@@ -1,4 +1,5 @@
 import { docket } from "~/lib/docket"
+import { projects } from "~/lib/projects"
 
 type Env = {
 	ASSETS: {
@@ -215,13 +216,21 @@ const metadataTags = ({
 }
 
 async function pageMetadata(url: URL): Promise<PageMetadata> {
+	if (url.pathname === "/team") {
+		return {
+			title: "The Team Behind the Screen",
+			description:
+				"Meet the Buape Studios team — the engineers, designers, moderators and support staff who bring our products to life."
+		}
+	}
+
 	if (url.pathname === "/" || url.pathname === "/branding") {
 		return {
 			title: url.pathname === "/branding" ? "Branding Guide" : "Buape Studios",
 			description:
 				url.pathname === "/branding"
 					? "Last updated: October 25, 2025"
-					: undefined
+					: "Buape Studios is a development studio committed to producing quality applications and empowering the next generation of developers, home of Kiai and MessageKit."
 		}
 	}
 
@@ -270,6 +279,45 @@ async function pageMetadata(url: URL): Promise<PageMetadata> {
 						: " "
 			}
 		: {}
+}
+
+const SITE_URL = "https://www.buape.com"
+
+async function getLlmsTxt(): Promise<string> {
+	const blogEntries = await docket
+		.GET("/api/content/{slug}", { path: { slug: "blog" } })
+		.then(({ data, response }) => (response.ok && data ? data.entries : []))
+		.catch(() => [])
+
+	const productLines = projects.map(
+		(project) => `- [${project.name}](${project.link}): ${project.body}`
+	)
+	const blogLines = blogEntries.map(
+		(entry) =>
+			`- [${entry.title}](${SITE_URL}/blog/${entry.slug})${
+				entry.summary ? `: ${entry.summary}` : ""
+			}`
+	)
+
+	return `# Buape Studios
+
+Buape Studios, LLC is a development studio committed to producing quality applications and empowering the next generation of developers. Its products include Discord bots, frameworks, and community tools.
+
+## Site map
+
+- [Home](${SITE_URL}): Overview of Buape Studios.
+- [The Team](${SITE_URL}/team): The people behind Buape Studios.
+- [Brand assets](${SITE_URL}/branding): Branding guide for Buape Studios.
+- [Terms of Service](${SITE_URL}/terms): Terms governing Buape services.
+
+## Products
+
+${productLines.join("\n")}
+
+## Blog
+
+${blogLines.join("\n")}
+`
 }
 
 async function withMetadata(request: Request, env: Env) {
@@ -321,6 +369,21 @@ export default {
 				return json({ error: "Not found" }, { status: 404 })
 			if (/^\/old-(?:blog|pages)(?:\/|$)/.test(url.pathname))
 				return new Response("Not found", { status: 404 })
+			if (url.pathname === "/llms.txt") {
+				return new Response(await getLlmsTxt(), {
+					headers: { "content-type": "text/markdown; charset=utf-8" }
+				})
+			}
+			// Anything multi-segment that is not an asset, API, or a blog entry
+			// is not a route — respond with a real 404 instead of SPA fallback.
+			const segments = url.pathname.split("/").filter(Boolean)
+			const knownPath =
+				(segments[0] === "assets" && segments.length === 2) ||
+				(segments[0] === "blog" && segments.length === 2) ||
+				(segments[0] === "docket" && segments.length === 3)
+			if (segments.length > 1 && !knownPath) {
+				return json({ error: "Not found" }, { status: 404 })
+			}
 			if (
 				request.method === "GET" &&
 				request.headers.get("accept")?.includes("text/html")

@@ -7,7 +7,7 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**", "!**/cloudflare-env.d.ts"]
+		"includes": ["**", "!**/cloudflare-env.d.ts", "!**/.lighthouse"]
 	},
 	"formatter": {
 		"formatWithErrors": true

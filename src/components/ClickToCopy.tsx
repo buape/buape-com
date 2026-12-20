@@ -20,7 +20,11 @@ export function ClickToCopy({
 
 	return (
 		// biome-ignore lint/a11y/useButtonType: L
-		<button onClick={handleCopy} className="cursor-pointer">
+		<button
+			onClick={handleCopy}
+			aria-label={`Copy ${toCopy}`}
+			className="cursor-pointer"
+		>
 			{children}
 		</button>
 	)

@@ -12,6 +12,7 @@ button {
 @theme {
 	--color-dark: #17171c;
 	--color-buape: #3f4fab;
+	--color-buape-bright: #6478d0;
 	--color-buape-light: #a1a9d6;
 	--color-gray: #2e2e38;
 	--color-border: hsl(var(--border));
@@ -206,7 +207,7 @@ button {
 	}
 
 	.link {
-		@apply text-buape-light hover:underline hover:text-buape;
+		@apply text-buape-light underline hover:underline hover:text-buape;
 	}
 
 	.docket-content p {
@@ -224,7 +225,7 @@ button {
 	}
 
 	figcaption {
-		@apply text-white/40 w-full text-center;
+		@apply text-white/60 w-full text-center;
 	}
 }
 

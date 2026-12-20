@@ -21,17 +21,28 @@ export function DocketContent({ entry }: { entry: DocketEntry }) {
 							{children}
 						</h2>
 					),
-					a: ({ children, href, title }) => (
-						<a
-							href={href}
-							title={title}
-							target={/^https?:/.test(href ?? "") ? "_blank" : "_self"}
-							rel="noopener noreferrer"
-							className="link"
-						>
-							{children}
-						</a>
-					),
+					a: ({ children, href, title }) => {
+						// Bare URL link text: show it without the scheme so it stays a
+						// readable address instead of a raw URL.
+						if (
+							typeof children === "string" &&
+							children === href &&
+							/^https?:\/\//.test(children)
+						) {
+							children = children.replace(/^https?:\/\//, "")
+						}
+						return (
+							<a
+								href={href}
+								title={title}
+								target={/^https?:/.test(href ?? "") ? "_blank" : "_self"}
+								rel="noopener noreferrer"
+								className="link"
+							>
+								{children}
+							</a>
+						)
+					},
 					ul: ({ children, className }) => (
 						<ul
 							className={["list-bullet", className].filter(Boolean).join(" ")}

@@ -51,17 +51,26 @@ export function Footer({
 					</div>
 				</div>
 				<div className="align-bottom flex flex-row">
-					<div className="text-neutral-500 grow">
+					<div className="text-neutral-400 grow">
 						© 2026 Buape Studios LLC. All rights reserved.
 					</div>
 					<div className="flex flex-row gap-2">
-						<a href="https://x.com/buapestudios">
+						<a
+							href="https://x.com/buapestudios"
+							aria-label="Buape Studios on X"
+						>
 							<FaXTwitter />
 						</a>
-						<a href="https://discord.gg/7MUYugRj2T">
+						<a
+							href="https://discord.gg/7MUYugRj2T"
+							aria-label="Buape Studios Discord"
+						>
 							<BsDiscord />
 						</a>
-						<a href="https://github.com/buape">
+						<a
+							href="https://github.com/buape"
+							aria-label="Buape Studios on GitHub"
+						>
 							<FaGithub />
 						</a>
 					</div>

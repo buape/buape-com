@@ -83,7 +83,9 @@ export default function TeamPage() {
 		<div>
 			<section className="w-screen bg-[#101013] border border-gray py-20">
 				<div className="max-w-full flex flex-col gap-10 text-center items-center justify-center px-6 lg:px-48">
-					<span className="text-3xl font-bold text-buape">Meet the Team</span>
+					<span className="text-3xl font-bold text-buape-bright">
+						Meet the Team
+					</span>
 					<p className="text-white text-lg font-normal">
 						With our team consisting of everything from engineers and marketing
 						professionals to designers and community moderators - we work
