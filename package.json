@@ -28,7 +28,7 @@
 		"sonner": "2.0.8"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.12",
 		"@cloudflare/vite-plugin": "1.72.2",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.3",
