@@ -38,20 +38,15 @@ type TeamGroup = {
 }
 
 const organizeTeams = (staff: StaffMember[]): TeamGroup[] => {
-	const seen = new Set<string>()
 	const members = staff
-		.filter((x) => /^\d{17,20}$/.test(x.id) && !seen.has(x.id))
+		.filter((x) => /^\d{17,20}$/.test(x.id))
 		.flatMap((member) => {
 			const positions = member.positions.map((position) =>
 				position.trim().toLowerCase()
 			)
-			const group = teamGroups.find(({ role }) =>
-				positions.includes(role.toLowerCase())
-			)
-			if (!group) return []
-			seen.add(member.id)
-			return [
-				{
+			return teamGroups
+				.filter(({ role }) => positions.includes(role.toLowerCase()))
+				.map((group) => ({
 					groupId: group.id,
 					id: member.id,
 					username: member.username || member.id,
@@ -60,8 +55,7 @@ const organizeTeams = (staff: StaffMember[]): TeamGroup[] => {
 					githubUrl: member.githubUrl,
 					websiteUrl: member.websiteUrl,
 					bio: member.bio
-				}
-			]
+				}))
 		})
 
 	return teamGroups.map(({ id, label }) => ({
@@ -122,7 +116,7 @@ export default function TeamPage() {
 												}) => (
 													<li
 														className="flex h-full flex-col gap-4 rounded-xl border border-gray bg-dark p-5 text-left"
-														key={id}
+														key={`${group.id}-${id}`}
 													>
 														<div className="flex min-w-0 items-center gap-3">
 															<img
